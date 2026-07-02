@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVAL | Pure Taste. Perfect Every Grain.</title>
+    <meta name="description"
+        content="AVAL creates premium organic flattened rice (poha) using traditional, chemical-free methods. Sourced from native rain-fed fields, packed with nutrition.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f6f8f5',
+                            100: '#ebefe9',
+                            200: '#d7e2d3',
+                            300: '#b8cbb3',
+                            400: '#92af8b',
+                            500: '#6f9167',
+                            600: '#55744e', // Rich Paddy Green
+                            700: '#445c3e',
+                            800: '#384b34',
+                            900: '#2f3e2c',
+                        },
+                        sand: {
+                            50: '#faf9f5',
+                            100: '#f5f0e1',
+                            200: '#ebdfc5',
+                            300: '#dac6a1',
+                            400: '#c4a67a', // Golden Grain
+                            500: '#b28b5b',
+                            600: '#a1764b',
+                            700: '#865f3f',
+                            800: '#6d4d35',
+                            900: '#5a3f2d',
+                        },
+                        charcoal: '#0b140e',
+                        cream: '#FAF9F6',
+                        clay: '#A45A3F',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        widest: '0.25em',
+                        superwide: '0.4em'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-cream text-charcoal font-sans overflow-hidden antialiased">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"
+        class="fixed w-4 h-4 bg-sage-700 rounded-full pointer-events-none z-50 mix-blend-difference hidden md:block transition-transform duration-100 ease-out -translate-x-1/2 -translate-y-1/2">
+    </div>
+    <div id="custom-cursor-ring"
+        class="fixed w-10 h-10 border border-sage-700 rounded-full pointer-events-none z-50 mix-blend-difference hidden md:block transition-all duration-300 ease-out -translate-x-1/2 -translate-y-1/2">
+    </div>
+
+    <!-- 1. Preloader Screen -->
+    <div id="preloader"
+        class="hidden fixed inset-0 bg-cream z-[999] flex flex-col items-center justify-center select-none">
+        <div class="relative w-full max-w-[600px] h-[300px] flex items-center justify-center">
+            <canvas id="preloader-canvas" class="w-full h-full absolute inset-0"></canvas>
+
+            <svg id="svg-grateful" class="hidden" viewBox="0 0 600 200">
+                <path
+                    d="M 60,110 C 60,80 80,45 105,45 C 120,45 125,55 120,70 C 115,85 100,105 85,115 C 75,122 70,128 75,133 C 80,138 95,138 115,122 C 125,114 130,105 125,125 C 120,145 110,165 95,165 C 85,165 80,158 88,145 C 93,137 105,128 118,128 M 118,128 C 130,128 140,115 145,110 C 147,108 150,110 148,113 C 145,120 148,128 158,128 C 168,128 178,115 182,110 C 180,115 178,120 178,124 C 178,127 182,128 188,128 C 198,128 205,112 205,112 M 190,95 L 210,95 M 202,80 L 202,128 C 202,128 212,128 218,120 C 222,115 220,110 215,114 C 210,118 212,124 220,124 C 228,124 238,110 242,95 C 245,82 248,65 240,65 C 235,65 232,80 230,95 L 225,150 C 222,165 225,170 230,170 C 235,170 238,160 242,145 C 246,130 252,128 260,128 C 270,128 278,115 282,110 C 280,115 278,120 278,124 C 278,127 282,128 288,128 C 298,128 305,110 308,85 L 308,128 C 308,128 322,128 328,120" />
+            </svg>
+            <svg id="svg-aval" class="hidden" viewBox="0 0 400 200">
+                <path
+                    d="M 80,130 C 75,130 75,100 85,80 C 95,50 110,40 120,40 C 130,40 135,55 130,80 L 115,130 M 100,105 L 125,105 M 130,105 C 135,105 145,95 150,115 C 153,122 158,130 165,130 C 172,130 178,120 180,110 Q 185,110 190,110 M 190,110 C 185,110 180,120 185,125 C 190,130 200,130 205,115 C 210,105 212,110 215,110 Q 218,110 220,115 C 220,120 228,130 235,110 L 245,65 L 240,125 C 240,130 248,130 255,120" />
+            </svg>
+        </div>
+
+        <div class="w-48 h-[1px] bg-sage-200 mt-6 relative overflow-hidden">
+            <div id="preloader-progress"
+                class="absolute left-0 top-0 bottom-0 bg-sage-600 w-0 transition-all duration-300"></div>
+        </div>
+
+        <p class="text-xs tracking-widest text-sage-600 mt-4 uppercase animate-pulse">Drag cursor to bend threads</p>
+    </div>
+
+    <!-- Navigation Header — Centered Glassmorphism Pill -->
+    <header class="fixed top-0 left-0 w-full z-40 flex items-center justify-center px-4 pt-5 pointer-events-none">
+        <div id="nav-pill" class="pointer-events-auto nav-pill-anim flex items-center gap-6 md:gap-8 px-5 md:px-7 py-3
+                    rounded-full border border-white/10
+                    bg-white/5 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.28)]
+                    opacity-0 -translate-y-5">
+
+
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center gap-7 text-[14px] tracking-[0.22em] uppercase font-semibold">
+                <a href="#ethos"
+                    class="relative text-white/75 hover:text-white transition-colors duration-300 cursor-hover group">
+                    Ethos
+                    <span
+                        class="absolute -bottom-0.5 left-0 w-0 h-px bg-sand-400 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#materials"
+                    class="relative text-white/75 hover:text-white transition-colors duration-300 cursor-hover group">
+                    Grains
+                    <span
+                        class="absolute -bottom-0.5 left-0 w-0 h-px bg-sand-400 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#collection"
+                    class="relative text-sand-400 hover:text-sand-300 transition-colors cursor-hover group font-semibold">
+                    Products
+                    <span
+                        class="absolute -bottom-0.5 left-0 w-0 h-px bg-sand-400 group-hover:w-full transition-all duration-300"></span>
+                </a>
+                <a href="#footer"
+                    class="relative text-white/75 hover:text-white transition-colors duration-300 cursor-hover group">
+                    Contact
+                    <span
+                        class="absolute -bottom-0.5 left-0 w-0 h-px bg-sand-400 group-hover:w-full transition-all duration-300"></span>
+                </a>
+            </nav>
+
+
+
+            <!-- Mobile hamburger -->
+            <button class="md:hidden text-white/80 hover:text-white transition-colors text-base" id="mobile-menu-btn"
+                aria-label="Open menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-charcoal text-cream z-45 translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center px-12 space-y-8">
+        <button class="absolute top-6 right-6 text-2xl" id="mobile-menu-close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#ethos"
+            class="font-serif text-4xl hover:text-sand-300 transition-colors py-2 mobile-nav-link">Ethos</a>
+        <a href="#materials"
+            class="font-serif text-4xl hover:text-sand-300 transition-colors py-2 mobile-nav-link">Grains</a>
+        <a href="#collection"
+            class="font-serif text-4xl hover:text-sand-300 transition-colors py-2 mobile-nav-link">Products</a>
+        <a href="#footer"
+            class="font-serif text-4xl hover:text-sand-300 transition-colors py-2 mobile-nav-link">Contact</a>
+    </div>
+
+    <!-- Scroll Wrapper -->
+    <div id="smooth-wrapper" class="w-full">
+        <main id="smooth-content">
+
+            <!-- 2. Hero Section (Split Layout with Curved Divider) -->
+            <section class="relative w-full h-screen overflow-hidden bg-charcoal z-10 animate-fade-in">
+                <!-- SVG Clip Path Definition for Left Content Area -->
+                <svg class="w-0 h-0 absolute">
+                    <defs>
+                        <clipPath id="content-clip" clipPathUnits="objectBoundingBox">
+                            <path
+                                d="M 0,0 L 0.45,0 C 0.36,0.2 0.50,0.5 0.36,0.8 C 0.28,0.92 0.32,0.98 0.18,1 L 0,1 Z" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+                <!-- Background Video Area (Full Screen, underneath) -->
+                <div class="absolute inset-0 w-full h-full z-10 overflow-hidden">
+                    <!-- Fallback Luxury Gradient Background / Interactive Fabric canvas overlay -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-charcoal via-sage-900 to-charcoal opacity-95 z-0">
+                    </div>
+
+                    <!-- Background Video -->
+                    <video id="hero-video"
+                        class="w-full h-full object-cover opacity-50 md:opacity-75 scale-105 transition-all duration-1000"
+                        style="object-position: 90% center; transform: translateX(15%);" autoplay muted playsinline>
+                        <source src="assets/video/heroVideo.mp4" type="video/mp4">
+                    </video>
+
+                    <!-- Ambient light sphere for video atmosphere -->
+                    <div
+                        class="absolute w-[60vw] h-[60vw] rounded-full bg-sand-400/10 blur-[100px] bottom-[-10%] right-[-10%] pointer-events-none">
+                    </div>
+                </div>
+
+                <!-- Left Content Area (Full Screen, clipped to curve) -->
+                <div class="absolute inset-0 w-full h-full z-20 flex flex-col justify-between px-6 sm:px-12 md:pl-20 md:pr-8 pt-32 pb-12 md:py-24 bg-charcoal"
+                    style="clip-path: url(#content-clip);">
+                    <!-- Ambient light sphere for text contrast -->
+                    <div
+                        class="absolute w-[60vw] h-[60vw] rounded-full bg-sage-500/5 blur-[100px] top-[-10%] left-[-10%] pointer-events-none">
+                    </div>
+
+                    <!-- Bottom-Left Gold Paddy Crop Image -->
+                    <div class="absolute bottom-0 left-0 w-80 h-64 pointer-events-none opacity-0 z-0 select-none hero-crop-anim">
+                        <img src="assets/Icons/crops.png" alt="Paddy Crops" class="w-full h-full object-contain object-left-bottom waving-crop" />
+                    </div>
+
+                    <!-- Top Badge & Tagline Grouped & Centered -->
+                    <div class="-mt-20 md:-mt-5 select-none ml-[6%] z-10 flex flex-col items-center self-start hero-badge-tag opacity-0">
+                        <img src="assets/Icons/TopBadge.png" alt="Top Badge" class="w-auto h-56 object-contain" />
+                        <span
+                            class="-mt-14 text-[18px] tracking-[0.25em] text-sand-400 font-bold uppercase block text-center">
+                            NATURAL &bull; PURE &bull; PREMIUM
+                        </span>
+                    </div>
+
+                    <!-- Main Body Section -->
+                    <div class="my-6 z-10 max-w-lg">
+                        <!-- Main Title (Unified Premium Serif Theme with spacious block gaps) -->
+                        <h1
+                            class="font-serif text-3xl md:text-4xl lg:text-[2.6rem] text-cream tracking-wide select-none leading-none font-light">
+                            <span class="block mb-4 hero-title-line opacity-0">Selected paddy,</span>
+                            <span class="block mb-4 italic text-sand-300 hero-title-line opacity-0">processed with precision,</span>
+                            <span class="block font-normal text-cream hero-title-line opacity-0">served with tradition.</span>
+                        </h1>
+
+                        <!-- Stats Block (Three Columns, stacked vertically below icons with cropped whitespace) -->
+                        <div class="relative py-6 my-8 z-10 max-w-md">
+                            <!-- Top animated border line -->
+                            <div class="hero-border-top absolute top-0 left-0 w-full h-px bg-sand-400/25 origin-left scale-x-0"></div>
+
+                            <div class="grid grid-cols-3 gap-4">
+                                <!-- Col 1: 25+ Years of Trust -->
+                                <div class="flex flex-col items-center text-center relative hero-stat-card opacity-0">
+                                    <div class="w-16 h-14 flex items-center justify-center overflow-visible relative">
+                                        <img src="assets/Icons/trust.png" alt="Trust"
+                                            class="w-28 h-28 max-w-none object-contain absolute" />
+                                    </div>
+                                    <div class="space-y-0.5 -mt-4 z-10 relative">
+                                        <div class="text-cream font-serif text-lg font-bold tracking-wide">25+</div>
+                                        <div
+                                            class="text-[9px] tracking-widest text-sand-400 uppercase font-bold leading-tight">
+                                            YEARS OF<br>TRUST</div>
+                                    </div>
+                                </div>
+
+                                <!-- Col 2: 100% Natural Goodness -->
+                                <div class="flex flex-col items-center text-center relative border-l border-sand-400/25 pl-4 hero-stat-card opacity-0">
+                                    <div class="w-16 h-14 flex items-center justify-center overflow-visible relative">
+                                        <img src="assets/Icons/natural.png" alt="Natural"
+                                            class="w-28 h-28 max-w-none object-contain absolute" />
+                                    </div>
+                                    <div class="space-y-0.5 -mt-4 z-10 relative">
+                                        <div class="text-cream font-serif text-lg font-bold tracking-wide">100%</div>
+                                        <div
+                                            class="text-[9px] tracking-widest text-sand-400 uppercase font-bold leading-tight">
+                                            NATURAL<br>GOODNESS</div>
+                                    </div>
+                                </div>
+
+                                <!-- Col 3: 500+ Retail Stores -->
+                                <div class="flex flex-col items-center text-center relative border-l border-sand-400/25 pl-4 hero-stat-card opacity-0">
+                                    <div class="w-16 h-14 flex items-center justify-center overflow-visible relative">
+                                        <img src="assets/Icons/yearsof.png" alt="Retail"
+                                            class="w-28 h-28 max-w-none object-contain absolute" />
+                                    </div>
+                                    <div class="space-y-0.5 -mt-4 z-10 relative">
+                                        <div class="text-cream font-serif text-lg font-bold tracking-wide">500+</div>
+                                        <div
+                                            class="text-[9px] tracking-widest text-sand-400 uppercase font-bold leading-tight">
+                                            RETAIL<br>STORES</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom animated border line -->
+                            <div class="hero-border-bottom absolute bottom-0 left-0 w-full h-px bg-sand-400/25 origin-left scale-x-0"></div>
+                        </div>
+
+                        <!-- Button: EXPLORE COLLECTION with custom border running & blowing arrow hover effects -->
+                        <div class="flex items-center gap-6  hero-reveal-btn mt-6 hero-cta-btn opacity-0">
+                            <a href="#collection"
+                                class="explore-btn-anim magnetic relative inline-flex items-center justify-between w-full max-w-[280px] bg-transparent text-sand-400 hover:text-cream px-6 py-3.5 rounded-md text-[11px] tracking-widest uppercase transition-colors duration-300 cursor-hover font-bold overflow-hidden border border-sand-400/30">
+                                <span class="relative z-10">EXPLORE COLLECTION</span>
+                                <i class="fa-solid fa-arrow-right-long text-[11px] relative z-10 transition-transform duration-300 arrow-blow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-8"></div>
+                </div>
+
+                <!-- Top-Right Dark Green tab overlay spanning over menu button -->
+                <div class="absolute right-0 top-0 w-80 h-32 pointer-events-none z-30 hidden md:block">
+                    <svg class="w-full h-full" viewBox="0 0 300 120" preserveAspectRatio="none" fill="none">
+                        <path d="M 50,0 C 120,60 200,30 300,45 L 300,0 Z" fill="#0b140e" />
+                    </svg>
+                </div>
+
+                <!-- Double curved gold line overlay mapped to content-clip coordinates -->
+                <div class="absolute inset-0 pointer-events-none z-30 hidden md:block hero-divider-anim opacity-0">
+                    <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                        <!-- Main glowing gold stroke — traces exact clip-path edge -->
+                        <path d="M 45,0 C 36,20 50,50 36,80 C 28,92 32,98 18,100" stroke="#c4a67a" stroke-width="0.25"
+                            opacity="0.55" fill="none" />
+                        <!-- Outer blur glow -->
+                        <path d="M 45,0 C 36,20 50,50 36,80 C 28,92 32,98 18,100" stroke="#c4a67a" stroke-width="1.4"
+                            opacity="0.09" fill="none" />
+                    </svg>
+                </div>
+            </section>
+
+            <script>
+                    (function () {
+                        const vid = document.getElementById('hero-video');
+                        if (!vid) return;
+                        vid.addEventListener('ended', function () {
+                            // Hold last frame for 5 seconds, then replay
+                            setTimeout(function () {
+                                vid.currentTime = 0;
+                                vid.play();
+                            }, 5000);
+                        });
+                    })();
+            </script>
+
+            <!-- 2.5. Aval Types Showcase Section (Sticky Stack 3D Scale Reveal) -->
+            <section id="types-showcase" class="relative bg-charcoal text-cream overflow-hidden z-10">
+                <div class="sticky-showcase-container relative w-full h-[600vh]">
+                    <div class="sticky top-0 left-0 w-full h-screen flex flex-col justify-center overflow-hidden bg-[#0b140e]">
+                        <!-- Paper.js Floating Leaves Canvas -->
+                        <canvas id="showcase-leaves-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+                        
+                        <!-- Slide Stack Container -->
+                        <div class="relative w-full h-full flex items-center justify-center">
+                            <!-- Slide 1: White Thick Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-10">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/White thick aval.png" alt="White Thick Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+                            
+                            <!-- Slide 2: White Thin Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-0">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/White thin aval.png" alt="White Thin Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+
+                            <!-- Slide 3: Red Thick Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-0">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/Red thick aval.png" alt="Red Thick Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+
+                            <!-- Slide 4: Red Thin Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-0">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/Red thin aval.png" alt="Red Thin Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+
+                            <!-- Slide 5: Organic Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-0">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/Organic aval.png" alt="Organic Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+
+                            <!-- Slide 6: Roasted Aval -->
+                            <div class="showcase-slide absolute inset-0 w-full h-full flex items-center justify-center z-0">
+                                <div class="w-[95%] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-sand-400/20 shadow-2xl relative bg-[#0b140e] will-change-transform">
+                                    <img src="assets/Aval Types/Rosted aval.png" alt="Roasted Aval" class="w-full h-full object-contain" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Indicators / Counter -->
+                        <div class="absolute bottom-8 right-6 md:right-12 z-30 flex items-center gap-4 text-xs font-semibold tracking-widest text-sand-300">
+                            <span id="showcase-counter-current">01</span>
+                            <div class="w-16 h-px bg-sand-400/30 relative">
+                                <div id="showcase-progress-bar" class="absolute top-0 left-0 h-full w-1/6 bg-sand-400 transition-all duration-300"></div>
+                            </div>
+                            <span>06</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Ethos Section -->
+            <section id="ethos" class="py-24 md:py-36 px-6 md:px-12 bg-cream relative z-10">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                    <!-- Left: Ethos Text -->
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <span class="text-xs font-semibold tracking-widest text-sage-600 uppercase block">Grown by
+                                Nature, Perfected by Tradition</span>
+                            <h2 class="font-serif text-4xl md:text-6xl text-charcoal leading-tight">Preserving the pure
+                                integrity of native fields.</h2>
+                        </div>
+                        <p class="text-sage-800 text-base md:text-lg leading-relaxed font-light">
+                            At AVAL, we believe in honoring our roots. Our premium flattened rice is harvested by
+                            traditional farmer collectives from the mineral-rich, rain-fed soils of local paddy fields.
+                        </p>
+                        <p class="text-sage-800 text-base md:text-lg leading-relaxed font-light">
+                            Every single crop is processed using ancient wood-fired clay roasting techniques, retaining
+                            the grains' original nutrients, complex carbohydrates, and earthy flavor. Completely free of
+                            chemical bleaches or preservatives, this is organic nourishment in its purest form.
+                        </p>
+                        <div class="pt-4">
+                            <a href="#materials"
+                                class="group inline-flex items-center gap-4 text-xs font-bold tracking-widest uppercase text-charcoal cursor-hover">
+                                Learn About Our Grains
+                                <span
+                                    class="w-8 h-8 rounded-full border border-charcoal/20 flex items-center justify-center group-hover:bg-charcoal group-hover:text-cream transition-all duration-300">
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Floating Parallax Images -->
+                    <div class="relative w-full h-[400px] md:h-[600px] flex items-center justify-center">
+                        <div class="absolute w-[60%] h-[70%] left-0 top-0 overflow-hidden rounded-lg shadow-xl cursor-hover"
+                            data-speed="0.9">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105"
+                                id="ethos-img-1" style="background-image: url('assets/images/ethos_organic.jpg');">
+                            </div>
+                        </div>
+                        <div class="absolute w-[50%] h-[60%] right-0 bottom-0 overflow-hidden rounded-lg shadow-2xl z-10 border-8 border-cream cursor-hover"
+                            data-speed="1.1">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105"
+                                id="ethos-img-2" style="background-image: url('assets/images/ethos_linen.jpg');"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Three.js Material Canvas Section (Grain/Paddy Fields Showcase) -->
+            <section id="materials"
+                class="relative min-h-screen bg-charcoal text-cream overflow-hidden py-24 flex flex-col justify-between z-10">
+                <!-- Three.js Canvas Container -->
+                <div id="three-canvas-container" class="absolute inset-0 w-full h-full z-0 opacity-60"></div>
+
+                <div
+                    class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full flex-grow flex flex-col justify-between pointer-events-none">
+                    <div>
+                        <span
+                            class="text-xs font-semibold tracking-widest text-sand-300 uppercase block mb-4">Interactive
+                            3D Fields</span>
+                        <h2 class="font-serif text-4xl md:text-7xl max-w-3xl leading-tight">Touch the Harvest of
+                            Tomorrow</h2>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-12 bg-charcoal/50 backdrop-blur-md p-8 rounded-2xl border border-white/10 pointer-events-auto self-start max-w-4xl select-none">
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-sand-200">01. Rain-fed Paddy</h3>
+                            <p class="text-xs text-sage-200 leading-relaxed font-light">Nurtured by natural monsoon
+                                rainfall, preserving clean grain texture and mineral composition.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-sand-200">02. Clay Pot Roasting</h3>
+                            <p class="text-xs text-sage-200 leading-relaxed font-light">Gently dry-roasted in
+                                traditional wood-fired clay pans to seal in natural aromas before flattening.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-sand-200">03. Unpolished Flakes</h3>
+                            <p class="text-xs text-sage-200 leading-relaxed font-light">Retains the fibrous bran layer.
+                                Low glycemic index, nutrient-rich, and easily digestible.</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs tracking-widest text-sand-400 mt-6 uppercase">Swipe on the field above to create
+                        wind waves</p>
+                </div>
+            </section>
+
+            <!-- 5. Horizontal Product Showcase Section (GSAP ScrollTrigger) -->
+            <section id="collection" class="bg-sage-900 text-cream relative overflow-hidden z-10">
+                <div class="horizontal-scroll-container flex flex-nowrap h-screen items-center">
+
+                    <!-- Panel 1: Section Title -->
+                    <div
+                        class="panel flex-none w-[100vw] h-full flex flex-col justify-center px-12 md:px-24 bg-sage-900 relative">
+                        <span class="text-xs font-semibold tracking-widest text-sand-300 uppercase mb-4 block">The Grain
+                            Collection</span>
+                        <h2 class="font-serif text-5xl md:text-8xl mb-8 leading-tight">Earthbound<br>Goodness</h2>
+                        <p class="text-sage-200 max-w-md text-sm md:text-base font-light leading-relaxed mb-8">
+                            A curated selection of our premium flattened rice varieties, offering modern health benefits
+                            rooted in heritage agricultural methods.
+                        </p>
+                        <div class="flex items-center gap-4 text-xs font-medium text-sand-300">
+                            <span>Scroll Down to Slide</span>
+                            <i class="fa-solid fa-arrow-right animate-pulse"></i>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Product 1 (Classic White Poha) -->
+                    <div
+                        class="panel flex-none w-[100vw] h-full flex items-center justify-center bg-sage-900/90 px-6 md:px-20 relative border-l border-white/5">
+                        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div
+                                class="relative aspect-[1/1] w-full max-w-md mx-auto overflow-hidden rounded-lg shadow-2xl group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="prod-img-1" style="background-image: url('assets/images/product_aeon.jpg');">
+                                </div>
+                            </div>
+                            <div class="space-y-6 md:pl-8">
+                                <span class="text-xs tracking-widest text-sand-300 font-bold uppercase">01 / Traditional
+                                    White Grains</span>
+                                <h3 class="font-serif text-3xl md:text-5xl">Classic White Aval</h3>
+                                <p class="text-sage-200 text-sm md:text-base font-light leading-relaxed">
+                                    Harvested from organic white paddy. Fluffy and light, our classic flakes absorb
+                                    liquids perfectly, making it an ideal choice for healthy breakfast recipes like
+                                    Kanda Poha or traditional coconut-sweetened aval.
+                                </p>
+                                <div class="flex items-baseline gap-4">
+                                    <span class="text-2xl font-serif text-sand-200 font-bold">$3.80</span>
+                                    <span class="text-xs text-sage-400 font-light">/ 500g pack</span>
+                                </div>
+                                <button
+                                    class="border border-white/30 hover:bg-cream hover:text-charcoal hover:border-cream transition-all duration-300 px-8 py-3 rounded-full text-xs tracking-widest uppercase cursor-hover magnetic">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Product 2 (Red Rice Poha) -->
+                    <div
+                        class="panel flex-none w-[100vw] h-full flex items-center justify-center bg-sage-950 px-6 md:px-20 relative border-l border-white/5">
+                        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div
+                                class="relative aspect-[1/1] w-full max-w-md mx-auto overflow-hidden rounded-lg shadow-2xl group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="prod-img-2" style="background-image: url('assets/images/product_kimono.jpg');">
+                                </div>
+                            </div>
+                            <div class="space-y-6 md:pl-8">
+                                <span class="text-xs tracking-widest text-sand-300 font-bold uppercase">02 / Antioxidant
+                                    Rich Grains</span>
+                                <h3 class="font-serif text-3xl md:text-5xl">Red Rice Aval</h3>
+                                <p class="text-sage-200 text-sm md:text-base font-light leading-relaxed">
+                                    Prepared using native red rice grains. Retains its deep reddish bran layer which is
+                                    packed with iron, zinc, and powerful anthocyanin antioxidants. Offers a wholesome,
+                                    nutty texture and satisfying bite.
+                                </p>
+                                <div class="flex items-baseline gap-4">
+                                    <span class="text-2xl font-serif text-sand-200 font-bold">$4.90</span>
+                                    <span class="text-xs text-sage-400 font-light">/ 500g pack</span>
+                                </div>
+                                <button
+                                    class="border border-white/30 hover:bg-cream hover:text-charcoal hover:border-cream transition-all duration-300 px-8 py-3 rounded-full text-xs tracking-widest uppercase cursor-hover magnetic">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Product 3 (Millets Aval) -->
+                    <div
+                        class="panel flex-none w-[100vw] h-full flex items-center justify-center bg-sage-900/90 px-6 md:px-20 relative border-l border-white/5">
+                        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div
+                                class="relative aspect-[1/1] w-full max-w-md mx-auto overflow-hidden rounded-lg shadow-2xl group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="prod-img-3" style="background-image: url('assets/images/product_tee.jpg');">
+                                </div>
+                            </div>
+                            <div class="space-y-6 md:pl-8">
+                                <span class="text-xs tracking-widest text-sand-300 font-bold uppercase">03 / Multi-Grain
+                                    Wellness</span>
+                                <h3 class="font-serif text-3xl md:text-5xl">Millet & Grain Blend</h3>
+                                <p class="text-sage-200 text-sm md:text-base font-light leading-relaxed">
+                                    An innovative blend of organic Ragi, Jowar, and Bajra seeds processed into thin
+                                    flakes. High in dietary fiber and essential calcium, this blend is gluten-free and
+                                    crafted for modern fitness diets.
+                                </p>
+                                <div class="flex items-baseline gap-4">
+                                    <span class="text-2xl font-serif text-sand-200 font-bold">$5.50</span>
+                                    <span class="text-xs text-sage-400 font-light">/ 500g pack</span>
+                                </div>
+                                <button
+                                    class="border border-white/30 hover:bg-cream hover:text-charcoal hover:border-cream transition-all duration-300 px-8 py-3 rounded-full text-xs tracking-widest uppercase cursor-hover magnetic">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 5: Product 4 (Organic Brown Poha) -->
+                    <div
+                        class="panel flex-none w-[100vw] h-full flex items-center justify-center bg-sage-950 px-6 md:px-20 relative border-l border-white/5">
+                        <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div
+                                class="relative aspect-[1/1] w-full max-w-md mx-auto overflow-hidden rounded-lg shadow-2xl group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="prod-img-4" style="background-image: url('assets/images/product_pants.jpg');">
+                                </div>
+                            </div>
+                            <div class="space-y-6 md:pl-8">
+                                <span class="text-xs tracking-widest text-sand-300 font-bold uppercase">04 / Heritage
+                                    Farmers Choice</span>
+                                <h3 class="font-serif text-3xl md:text-5xl">Hand-Pounded Poha</h3>
+                                <p class="text-sage-200 text-sm md:text-base font-light leading-relaxed">
+                                    Sourced directly from native farmer cooperatives. Completely unpolished brown rice
+                                    flakes pounded gently by hand to keep all core grain nutrients fully intact. Offers
+                                    a robust texture and delicious rustic taste.
+                                </p>
+                                <div class="flex items-baseline gap-4">
+                                    <span class="text-2xl font-serif text-sand-200 font-bold">$6.00</span>
+                                    <span class="text-xs text-sage-400 font-light">/ 500g pack</span>
+                                </div>
+                                <button
+                                    class="border border-white/30 hover:bg-cream hover:text-charcoal hover:border-cream transition-all duration-300 px-8 py-3 rounded-full text-xs tracking-widest uppercase cursor-hover magnetic">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 6. Editorial Product Masonry Grid -->
+            <section class="py-24 md:py-36 px-6 md:px-12 bg-cream relative z-10">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-6">
+                        <div class="space-y-4">
+                            <span class="text-xs font-semibold tracking-widest text-sage-600 uppercase block">Curated
+                                Harvesting</span>
+                            <h2 class="font-serif text-4xl md:text-6xl text-charcoal">Harvesting the Purest Grains</h2>
+                        </div>
+                        <p class="text-sage-700 max-w-md text-sm md:text-base font-light leading-relaxed">
+                            Every batch of AVAL follows a strict chemical-free process, from sowing seeds under seasonal
+                            rains to gentle wooden-roller flattening.
+                        </p>
+                    </div>
+
+                    <!-- Grid Layout -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+                        <!-- Card 1 (Wide) -->
+                        <div class="md:col-span-8 space-y-6">
+                            <div
+                                class="relative overflow-hidden aspect-[16/10] w-full rounded-xl shadow-lg group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="grid-img-1" style="background-image: url('assets/images/grid_close_1.jpg');">
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-serif text-2xl text-charcoal">The Rain-Fed Crop Field</h4>
+                                    <p class="text-xs text-sage-600 tracking-wider uppercase mt-1">Ethical Agriculture &
+                                        Crop Care</p>
+                                </div>
+                                <span class="text-sage-800 text-sm font-light italic">Paddy Field</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (Tall) -->
+                        <div class="md:col-span-4 space-y-6 md:translate-y-12">
+                            <div
+                                class="relative overflow-hidden aspect-[3/4] w-full rounded-xl shadow-lg group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="grid-img-2" style="background-image: url('assets/images/grid_close_2.jpg');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-2xl text-charcoal">Wood-Fired Clay Pots</h4>
+                                <p class="text-xs text-sage-600 tracking-wider uppercase mt-1">Gentle wood-fire dry
+                                    roasting</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 (Tall) -->
+                        <div class="md:col-span-4 space-y-6 mt-12 md:mt-0">
+                            <div
+                                class="relative overflow-hidden aspect-[3/4] w-full rounded-xl shadow-lg group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="grid-img-3" style="background-image: url('assets/images/grid_close_3.jpg');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-2xl text-charcoal">Traditional Flattening</h4>
+                                <p class="text-xs text-sage-600 tracking-wider uppercase mt-1">Preserving flake
+                                    integrity</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 (Wide) -->
+                        <div class="md:col-span-8 space-y-6 md:translate-y-12">
+                            <div
+                                class="relative overflow-hidden aspect-[16/10] w-full rounded-xl shadow-lg group cursor-hover">
+                                <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    id="grid-img-4" style="background-image: url('assets/images/grid_close_4.jpg');">
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-serif text-2xl text-charcoal">Solar Drying Method</h4>
+                                    <p class="text-xs text-sage-600 tracking-wider uppercase mt-1">Chemical-free
+                                        preservation</p>
+                                </div>
+                                <span class="text-sage-800 text-sm font-light italic">Sun-Dried</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Footer / Brand Promise -->
+            <footer id="footer"
+                class="bg-charcoal text-cream pt-24 pb-12 px-6 md:px-12 relative z-10 border-t border-white/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-20">
+                        <!-- Left side: newsletter -->
+                        <div class="space-y-8">
+                            <div class="space-y-4">
+                                <span class="text-xs font-semibold tracking-widest text-sand-300 uppercase block">Stay
+                                    Connected</span>
+                                <h2 class="font-serif text-4xl md:text-5xl leading-tight">Subscribe to AVAL Stories</h2>
+                                <p class="text-sage-300 font-light text-sm md:text-base leading-relaxed">
+                                    Receive seasonal farming updates, wellness dispatches, and traditional recipe ideas.
+                                </p>
+                            </div>
+                            <form
+                                class="flex border-b border-white/20 pb-2 max-w-md focus-within:border-sand-300 transition-colors duration-300">
+                                <input type="email" placeholder="Your Email Address"
+                                    class="bg-transparent flex-grow text-sm tracking-wide text-cream placeholder-white/30 focus:outline-none py-1">
+                                <button type="submit"
+                                    class="text-xs font-bold tracking-widest uppercase hover:text-sand-300 transition-colors px-2 cursor-hover">Join</button>
+                            </form>
+                        </div>
+
+                        <!-- Right side: Quicklinks -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+                            <div class="space-y-4">
+                                <h4 class="text-xs tracking-widest uppercase font-semibold text-sand-300">Our Grains
+                                </h4>
+                                <ul class="space-y-2 text-sm text-sage-300 font-light">
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">White Rice
+                                            Aval</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Red Rice
+                                            Aval</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Millet
+                                            Flakes</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Farmer
+                                            Collectives</a></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h4 class="text-xs tracking-widest uppercase font-semibold text-sand-300">Traditions
+                                </h4>
+                                <ul class="space-y-2 text-sm text-sage-300 font-light">
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Clay Pot
+                                            Roasting</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Sun
+                                            Drying</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Hand
+                                            Pounding</a></li>
+                                    <li><a href="#" class="hover:text-cream transition-colors cursor-hover">Organic
+                                            Certifications</a></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4 col-span-2 sm:col-span-1">
+                                <h4 class="text-xs tracking-widest uppercase font-semibold text-sand-300">Contact</h4>
+                                <ul class="space-y-2 text-sm text-sage-300 font-light">
+                                    <li><a href="mailto:harvest@aval.com"
+                                            class="hover:text-cream transition-colors cursor-hover">harvest@aval.com</a>
+                                    </li>
+                                    <li><a href="tel:+123456789"
+                                            class="hover:text-cream transition-colors cursor-hover">+1 234 567 89</a>
+                                    </li>
+                                    <li class="pt-4 flex gap-4 text-lg">
+                                        <a href="#" class="hover:text-sand-300 transition-colors cursor-hover"><i
+                                                class="fa-brands fa-instagram"></i></a>
+                                        <a href="#" class="hover:text-sand-300 transition-colors cursor-hover"><i
+                                                class="fa-brands fa-pinterest"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom divider -->
+                    <div
+                        class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-sage-400 gap-4">
+                        <p>&copy; 2026 AVAL ORGANICS. All rights reserved.</p>
+                        <p class="tracking-wide">100% Certified Organic & Chemical-Free Products</p>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- CDNs for JS Animations -->
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Paper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.17/paper-full.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/preloader.js"></script>
+    <script src="js/three-bg.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Nav pill: darken on scroll
+        const navPill = document.getElementById('nav-pill');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 40) {
+                navPill.classList.add('scrolled');
+            } else {
+                navPill.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+            mobileMenuClose.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+            mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+            });
+        }
+    </script>
+</body>
+
+</html>
