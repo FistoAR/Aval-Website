@@ -1,5 +1,26 @@
 /* Custom Styles for AVAL Website */
 
+/* ── Smooth Scroll ────────────────────────────────── */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar – webkit */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #0b140e;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #9a7340, #ecd0a9, #9a7340);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #d8c3a5;
+}
+
+
 /* Selection Styling */
 ::selection {
     background-color: #c5d7ca;
@@ -142,12 +163,15 @@ body {
 a,
 button,
 select,
-input,
-textarea,
 [role="button"],
 .cursor-hover {
-    cursor: none !important;
-    /* Force hide standard cursor on interactive elements */
+    cursor: pointer !important;
+    /* Show standard pointer cursor on interactive elements */
+}
+
+input,
+textarea {
+    cursor: text !important;
 }
 
 /* Custom Cursor */
@@ -228,9 +252,21 @@ textarea,
 }
 
 /* Hero split-screen curved clip path (desktop only) */
+.hero-content-clip {
+    background: rgba(11, 20, 14, 0.45); /* Lighter dark forest green overlay to show background video clearly on mobile */
+    clip-path: none;
+}
+
 @media (min-width: 768px) {
+    #hero-video {
+        transform: translateX(15%);
+    }
     .hero-split-clip {
         clip-path: url(#curve-split);
+    }
+    .hero-content-clip {
+        clip-path: url(#content-clip);
+        background: #0b140e; /* Solid background on desktop */
     }
 }
 
@@ -368,4 +404,69 @@ textarea,
 
 #grid-img-4 {
     background: linear-gradient(135deg, #ebdfc5 0%, #c4a67a 100%);
+}
+
+/* Dropping Section Video Container Style tweaks */
+.dropping-video-wrapper {
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(196, 166, 122, 0.05);
+    transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropping-video-wrapper:hover {
+    border-color: rgba(196, 166, 122, 0.6);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(196, 166, 122, 0.18);
+}
+
+/* Recipes Section Slider styling */
+.recipes-slider-container {
+    overflow: hidden;
+    width: 100%;
+}
+
+.recipes-track {
+    display: flex;
+    gap: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    transition: transform 0.1s ease-out;
+}
+
+/* 3D tilt perspective for cards */
+.recipe-card {
+    position: relative;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-card img {
+    pointer-events: none;
+    backface-visibility: hidden;
+    transition: transform 0.5s ease-out;
+}
+
+/* Draggable Cursor custom class overlay */
+.cursor-drag-active #custom-cursor {
+    transform: translate(-50%, -50%) scale(2.2);
+    background-color: #b28b5b; /* sand-500 */
+}
+
+.cursor-drag-active #custom-cursor-ring {
+    transform: translate(-50%, -50%) scale(0.6);
+    border-color: transparent;
+    background-color: rgba(250, 249, 246, 0.95);
+}
+
+.cursor-drag-active #custom-cursor-ring::after {
+    content: 'DRAG';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: bold;
+    color: #0b140e;
+    letter-spacing: 0.05em;
 }

@@ -1,4 +1,4 @@
-// Preloader Animation using Paper.js & GSAP
+// Preloader Animation using Paper.js (Spinning Leaf Ring Loading System)
 document.addEventListener("DOMContentLoaded", () => {
     // Setup Paper.js
     const canvas = document.getElementById("preloader-canvas");
@@ -7,136 +7,73 @@ document.addEventListener("DOMContentLoaded", () => {
     const view = paper.view;
     const project = paper.project;
     
-    // Spring physics configuration
-    const springK = 0.15; // Stiffness
-    const damping = 0.82; // Damping/friction
-    const repelRadius = 75; // Distance at which mouse starts repelling
-    const repelStrength = 18; // Max repulsion force
+    // Create a group for the circular leaves
+    const loaderGroup = new paper.Group();
     
-    let mousePos = new paper.Point(-1000, -1000);
-    let paperGratefulGroup, paperAvalGroup;
-    let interactivePoints = [];
-    let isDrawingComplete = false;
+    const leafCount = 8;
+    const radius = 55; // Radius of the ring
+    const loaderLeaves = [];
     
-    // Scale and center a group in the canvas
-    function fitAndCenter(group) {
-        group.pivot = group.bounds.center;
-        group.position = view.center;
+    // Create the leaves arranged in a circle
+    for (let i = 0; i < leafCount; i++) {
+        const angle = (i / leafCount) * Math.PI * 2;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
         
-        // Scale factor based on canvas size
-        const scaleFactor = Math.min(
-            (view.size.width * 0.7) / group.bounds.width,
-            (view.size.height * 0.5) / group.bounds.height,
-            1.2 // Max scale
+        // Draw a simple leaf shape
+        const leafPath = new paper.Path();
+        // Create an organic leaf geometry
+        const w = 8;
+        const h = w * 2.2;
+        leafPath.moveTo(new paper.Point(0, 0));
+        leafPath.quadraticCurveTo(new paper.Point(w, h / 2), new paper.Point(0, h));
+        leafPath.quadraticCurveTo(new paper.Point(-w, h / 2), new paper.Point(0, 0));
+        leafPath.closed = true;
+        
+        // Color transition around the ring (Gold to Paddy Green)
+        const ratio = i / leafCount;
+        leafPath.fillColor = new paper.Color(
+            0.85 + (0.09 - 0.85) * ratio, // Transition Red component
+            0.76 + (0.28 - 0.76) * ratio, // Transition Green component
+            0.65 + (0.22 - 0.65) * ratio, // Transition Blue component
+            0.3 + 0.7 * ratio            // Fades out to create a trailing sequence
         );
-        group.scale(scaleFactor);
+        
+        // Position and orient leaf facing outward from the center
+        leafPath.position = new paper.Point(x, y);
+        leafPath.rotate((angle * 180 / Math.PI) + 90);
+        
+        loaderGroup.addChild(leafPath);
+        loaderLeaves.push(leafPath);
     }
     
-    // Extract paths and build Paper.js items
-    function importSvgPath(svgId, strokeColor) {
-        const svgElement = document.getElementById(svgId);
-        const pathData = svgElement.querySelector("path").getAttribute("d");
-        
-        const pathItem = new paper.Path(pathData);
-        pathItem.strokeColor = strokeColor;
-        pathItem.strokeWidth = 2.5;
-        pathItem.strokeCap = 'round';
-        pathItem.strokeJoin = 'round';
-        pathItem.fillColor = null;
-        
-        // Smooth path to reduce control point jaggedness and add detail segments
-        pathItem.flatten(6); // Convert curves to short straight segments for fluid deformation
-        
-        // Setup initial dash properties for drawing animation
-        const length = pathItem.length;
-        pathItem.dashArray = [length, length];
-        pathItem.dashOffset = length;
-        
-        return pathItem;
-    }
+    // Center the group in the viewport
+    loaderGroup.position = view.center;
     
-    // Initialize Paths
-    const gratefulPath = importSvgPath("svg-grateful", "#43644f"); // Sage 600
-    const avalPath = importSvgPath("svg-aval", "#b28b5b"); // Sand 500
+    // Paper.js Frame loop to spin the circle (only during first 0.3s and last 0.3s)
+    let rotation = 0;
+    const startTime = Date.now();
     
-    gratefulPath.opacity = 1;
-    avalPath.opacity = 0;
-    
-    paperGratefulGroup = new paper.Group([gratefulPath]);
-    paperAvalGroup = new paper.Group([avalPath]);
-    
-    fitAndCenter(paperGratefulGroup);
-    fitAndCenter(paperAvalGroup);
-    
-    // Map path segments to custom physics objects
-    function registerInteractivePoints(pathItem) {
-        pathItem.segments.forEach(segment => {
-            interactivePoints.push({
-                segment: segment,
-                originalPoint: segment.point.clone(),
-                currentPoint: segment.point.clone(),
-                velocity: new paper.Point(0, 0)
-            });
-        });
-    }
-    
-    registerInteractivePoints(gratefulPath);
-    registerInteractivePoints(avalPath);
-    
-    // Track mouse coordinates
-    view.on("mousemove", (event) => {
-        mousePos = event.point;
-    });
-    
-    view.on("mouseleave", () => {
-        mousePos = new paper.Point(-1000, -1000);
-    });
-    
-    // Animate points with spring physics inside Paper.js frame loop
     view.onFrame = (event) => {
-        interactivePoints.forEach(p => {
-            // 1. Repulsion force from mouse
-            const dist = p.currentPoint.getDistance(mousePos);
-            let repelForce = new paper.Point(0, 0);
-            
-            if (dist < repelRadius && dist > 0.1) {
-                const dir = p.currentPoint.subtract(mousePos).normalize();
-                const factor = (repelRadius - dist) / repelRadius;
-                repelForce = dir.multiply(factor * repelStrength);
-            }
-            
-            // 2. Spring force returning to original layout coordinates
-            const restForce = p.originalPoint.subtract(p.currentPoint).multiply(springK);
-            
-            // 3. Update velocity and position
-            p.velocity = p.velocity.add(restForce).add(repelForce).multiply(damping);
-            p.currentPoint = p.currentPoint.add(p.velocity);
-            
-            // 4. Set the actual Paper.js segment position
-            p.segment.point = p.currentPoint;
+        const elapsed = (Date.now() - startTime) / 1000; // in seconds
+        
+        // Spin only in first 0.3s and last 0.3s (total duration 1s)
+        if (elapsed < 0.3 || elapsed > 0.7) {
+            rotation += 2.8;
+            loaderGroup.rotation = rotation;
+        }
+        
+        // Pulsate throughout
+        loaderLeaves.forEach((leaf, idx) => {
+            const time = event.time * 5 + idx;
+            const scaleVal = 1 + Math.sin(time) * 0.12;
+            leaf.scaling = new paper.Point(scaleVal, scaleVal);
         });
     };
     
-    // Adjust layout coordinates on window resize
+    // Handle Window Resize
     view.onResize = () => {
-        // Redraw and re-center groups
-        fitAndCenter(paperGratefulGroup);
-        fitAndCenter(paperAvalGroup);
-        
-        // Recalculate original segment coordinates relative to scaled positions
-        let i = 0;
-        paperGratefulGroup.children[0].segments.forEach(seg => {
-            interactivePoints[i].originalPoint = seg.point.clone();
-            interactivePoints[i].currentPoint = seg.point.clone();
-            interactivePoints[i].velocity = new paper.Point(0, 0);
-            i++;
-        });
-        paperAvalGroup.children[0].segments.forEach(seg => {
-            interactivePoints[i].originalPoint = seg.point.clone();
-            interactivePoints[i].currentPoint = seg.point.clone();
-            interactivePoints[i].velocity = new paper.Point(0, 0);
-            i++;
-        });
+        loaderGroup.position = view.center;
     };
     
     // Draw animations timeline
@@ -144,44 +81,17 @@ document.addEventListener("DOMContentLoaded", () => {
         onUpdate: () => {
             // Update loading bar progress
             const progressPercent = Math.round(tl.progress() * 100);
-            document.getElementById("preloader-progress").style.width = `${progressPercent}%`;
+            const progressBar = document.getElementById("preloader-progress");
+            if (progressBar) {
+                progressBar.style.width = `${progressPercent}%`;
+            }
         },
         onComplete: () => {
-            isDrawingComplete = true;
             // Let the main script know we're ready to hide the preloader
             document.dispatchEvent(new CustomEvent("preloaderComplete"));
         }
     });
     
-    // 1. Draw "Grateful"
-    tl.to(gratefulPath, {
-        dashOffset: 0,
-        duration: 2.2,
-        ease: "power2.out"
-    });
-    
-    // 2. Short pause for user to play with "Grateful"
-    tl.to({}, { duration: 0.5 });
-    
-    // 3. Fade out "Grateful" and fade/draw in "Aval"
-    tl.to(gratefulPath, {
-        opacity: 0,
-        duration: 0.8,
-        ease: "power2.inOut"
-    });
-    
-    tl.to(avalPath, {
-        opacity: 1,
-        duration: 0.4,
-        ease: "power2.inOut"
-    }, "-=0.6");
-    
-    tl.to(avalPath, {
-        dashOffset: 0,
-        duration: 1.8,
-        ease: "power2.out"
-    }, "-=0.4");
-    
-    // 4. Short pause to interact with "Aval"
-    tl.to({}, { duration: 0.8 });
+    // Run preloader simulation timeline (takes exactly 1.0 second to fill progress)
+    tl.to({}, { duration: 1.0 });
 });

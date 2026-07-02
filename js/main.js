@@ -1,5 +1,11 @@
 // Main Site Coordination Script
 document.addEventListener("DOMContentLoaded", () => {
+    // Reset scroll to top on refresh/load
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     // Prevent scrolling while preloading is active
     const preloader = document.getElementById("preloader");
     if (preloader && !preloader.classList.contains("hidden")) {
@@ -81,13 +87,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // Direct entry
         document.body.classList.remove("overflow-hidden");
         document.documentElement.classList.remove("overflow-hidden");
+        const vid = document.getElementById("hero-video");
+        if (vid) vid.play().catch(e => console.log("Auto-play blocked:", e));
         setTimeout(triggerHeroAnims, 100);
     } else {
         document.addEventListener("preloaderComplete", () => {
             // Slide up the loading screen
             gsap.to("#preloader", {
                 yPercent: -100,
-                duration: 1.2,
+                duration: 0.8, // Speed up exit slide (1.2 to 0.8)
                 onComplete: () => {
                     preloader.style.display = "none";
                     document.body.classList.remove("overflow-hidden");
@@ -95,6 +103,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     ScrollTrigger.refresh();
                 }
             });
+            // Start video playback immediately after preloader finishes
+            const vid = document.getElementById("hero-video");
+            if (vid) vid.play().catch(e => console.log("Video play blocked:", e));
+            
             triggerHeroAnims();
         });
     }
